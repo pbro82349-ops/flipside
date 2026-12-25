@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flipside: is your card paying you?</title>
+<meta name="description" content="Flipside adds up what your credit cards paid you, what you paid them, and what to fix first.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="#start">Flipside</a>
+  <nav aria-label="Sections"><a href="#fix">Fix first</a><a href="#pay">Pay it off</a><a href="#numbers">Your cards</a></nav>
+</header>
+<main>
+<section id="start" class="wrap hero">
+  <div>
+    <h1>Is your credit card paying you, or are you paying it?</h1>
+    <p class="lead">Your card shows you the rewards. Flipside turns it over and shows the fees and interest too.</p>
+    <p class="label" id="whoLabel">Whose cards?</p>
+    <div id="people" class="people" role="group" aria-labelledby="whoLabel"></div>
+    <p class="small">These people and their cards are made up. <a href="#numbers">Put in your own.</a></p>
+  </div>
+  <div class="stage">
+    <div id="card" class="card">
+      <div class="face front" id="front"><p class="say">In a year, your cards pay you</p><p class="huge" id="paidYou"></p><ul id="frontList"></ul></div>
+      <div class="face back" id="back"><p class="say">You pay your cards</p><p class="huge" id="youPaid"></p><ul id="backList"></ul></div>
+    </div>
+    <button type="button" id="flip" class="solid">Flip the card</button>
+    <p id="net" class="net" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="fix" class="wrap">
+  <h2>What to fix first</h2>
+  <div id="leaks" aria-live="polite"></div>
+</section>
+
+<section id="pay" class="tint">
+  <div class="wrap">
+    <h2>Pay it off sooner</h2>
+    <div id="payBox"></div>
+  </div>
+</section>
+
+<section id="register" class="wrap">
+  <h2>Which card should you use?</h2>
+  <div class="till">
+    <div>
+      <p class="label" id="buyLabel">You’re buying</p>
+      <div id="kinds" class="people" role="group" aria-labelledby="buyLabel"></div>
+      <label class="amount">Price<span class="money"><input id="price" type="number" inputmode="decimal" min="0" max="100000" step="0.01" value="60"></span></label>
+    </div>
+    <div id="ranked" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="numbers" class="tint">
+  <div class="wrap">
+    <h2>Your cards and spending</h2>
+    <p class="lead">Your rewards and rates are in your card’s app. Nothing you type leaves this page.</p>
+    <form id="form" autocomplete="off" novalidate>
+      <div id="cards" class="cards"></div>
+      <button type="button" id="add" class="plain">Add a card</button>
+      <fieldset class="spend"><legend>What you spend in a month, and the card you use</legend><div id="spend"></div></fieldset>
+    </form>
+    <p class="again"><a href="#start">See your card</a></p>
+  </div>
+</section>
+
+<section class="truths">
+  <div class="wrap">
+    <h2>What’s real and what isn’t</h2>
+    <div class="truth">
+      <div><h3>Real</h3><p>The arithmetic. Press any underlined number to see how we got it.</p></div>
+      <div><h3>Made up</h3><p>Nia, Dev and Theo, and all of their cards. No real bank’s card is shown.</p></div>
+      <div><h3>Left out</h3><p>Spending caps, sign-up bonuses, late fees and foreign fees. We also assume you pay off new purchases in full. If you carry a balance, real interest is often higher than this.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="wrap">
+  <p>Flipside is a student project, not financial advice. The idea of counting a card’s true cost was inspired by <a href="https://devpost.com/software/monte-calygj" rel="noopener noreferrer">Monte</a>, by Adrian Erlikhman and Michael Tarekegn. The code and design here are our own.</p>
+</footer>
+<dialog id="math" aria-labelledby="mathTitle"><h3 id="mathTitle"></h3><ol id="mathSteps"></ol><form method="dialog"><button class="solid">Close</button></form></dialog>
+</body>
+</html>
